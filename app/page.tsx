@@ -9,6 +9,7 @@ import { Reviews } from '@/components/reviews'
 import { Faq } from '@/components/faq'
 import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
+import { Reveal } from '@/components/reveal'
 
 export default function Page() {
   return (
@@ -16,14 +17,30 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <Advantages />
-        <HowItWorks />
-        <Comparison />
-        <Services />
-        <CalculatorSection />
-        <Reviews />
-        <Faq />
-        <Contact />
+        <Reveal>
+          <Advantages />
+        </Reveal>
+        <Reveal>
+          <HowItWorks />
+        </Reveal>
+        <Reveal>
+          <Comparison />
+        </Reveal>
+        <Reveal>
+          <Services />
+        </Reveal>
+        <Reveal>
+          <CalculatorSection />
+        </Reveal>
+        <Reveal>
+          <Reviews />
+        </Reveal>
+        <Reveal>
+          <Faq />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </main>
       <SiteFooter />
     </>

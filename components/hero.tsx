@@ -22,6 +22,10 @@ export function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
       </div>
+      {/* Futuristic scan-line sweep */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="animate-scan absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-brand/25 to-transparent" />
+      </div>
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-28">
         <div>
@@ -32,7 +36,7 @@ export function Hero() {
 
           <h1 className="mt-6 text-balance font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
             Расшифровка аудиозаписей в&nbsp;текст
-            <span className="text-teal"> от 18&nbsp;₽/мин</span>
+            <span className="text-teal neon-text"> от 18&nbsp;₽/мин</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/70">
@@ -43,7 +47,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#calculator"
-              className="group inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-brand-foreground shadow-lg shadow-brand/25 transition-transform hover:-translate-y-0.5"
+              className="group animate-glow inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
             >
               Узнать стоимость
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -71,7 +75,7 @@ export function Hero() {
         </div>
 
         <div className="relative">
-          <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
+          <div className="neon-ring rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
             <div className="flex items-center justify-between text-xs text-ink-foreground/60">
               <span>интервью_2026.mp3</span>
               <span>42:18</span>
