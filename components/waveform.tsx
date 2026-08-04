@@ -28,7 +28,7 @@ export function Waveform({
           )}
           style={{
             height: `${HEIGHTS[i % HEIGHTS.length]}%`,
-            animationDelay: `${(i % 12) * 0.09}s`,
+            animationDelay: `${(i % 12) * 0.18}s`,
           }}
         />
       ))}

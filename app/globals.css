@@ -135,7 +135,7 @@
   50% { transform: scaleY(1); opacity: 1; }
 }
 .animate-wave {
-  animation: wave-pulse 1.2s ease-in-out infinite;
+  animation: wave-pulse 2.8s ease-in-out infinite;
   transform-origin: center;
 }
 
@@ -176,6 +176,15 @@
   animation: glow-pulse 2.6s ease-in-out infinite;
 }
 
+/* Typing caret */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.animate-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
 /* Scan line sweep over the hero */
 @keyframes scan {
   0% { transform: translateY(-120%); opacity: 0; }
@@ -190,5 +199,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
-  .animate-wave, .animate-glow, .animate-scan { animation: none; }
+  .animate-wave, .animate-glow, .animate-scan, .animate-caret { animation: none; }
 }

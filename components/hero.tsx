@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { BadgeCheck, Sparkles, ArrowRight, Phone } from 'lucide-react'
 import { Waveform } from '@/components/waveform'
+import { Typewriter } from '@/components/typewriter'
 
 const STATS = [
   { value: '15+ лет', label: 'опыт работы' },
@@ -34,9 +35,15 @@ export function Hero() {
             Промокод на скидку 10%: <span className="font-semibold text-teal">PROMO10</span>
           </div>
 
-          <h1 className="mt-6 text-balance font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-            Расшифровка аудиозаписей в&nbsp;текст
-            <span className="text-teal neon-text"> от 18&nbsp;₽/мин</span>
+          <h1 className="mt-6 min-h-[3lh] text-balance font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+            <Typewriter
+              speed={42}
+              startDelay={350}
+              segments={[
+                { text: 'Расшифровка аудиозаписей в\u00A0текст' },
+                { text: ' от 18\u00A0₽/мин', className: 'text-teal neon-text' },
+              ]}
+            />
           </h1>
 
           <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/70">
