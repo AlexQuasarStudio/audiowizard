@@ -27,8 +27,8 @@ export function CalculatorSection() {
   const [promo, setPromo] = useState(false)
 
   const { rate, total, base, discount } = useMemo(() => {
-    const service = SERVICE_RATES.find((s) => s.id === serviceId)!
-    const urgency = URGENCY.find((u) => u.id === urgencyId)!
+    const service = SERVICE_RATES.find((s) => s.id === serviceId) ?? SERVICE_RATES[0]
+    const urgency = URGENCY.find((u) => u.id === urgencyId) ?? URGENCY[0]
     const raw = minutes * service.rate * urgency.multiplier
     const withMin = Math.max(raw, 1000)
     const disc = promo ? withMin * 0.1 : 0
@@ -73,7 +73,10 @@ export function CalculatorSection() {
                 max={600}
                 step={5}
                 value={minutes}
-                onChange={(e) => setMinutes(Number(e.target.value))}
+                onChange={(e) => {
+                  const next = Number(e.target.value)
+                  if (Number.isFinite(next)) setMinutes(next)
+                }}
                 className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-muted accent-brand"
               />
               <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
