@@ -1,4 +1,5 @@
 import { AudioLines, Phone, Mail } from 'lucide-react'
+import { CurrentYear } from '@/components/current-year'
 
 const COLUMNS = [
   {
@@ -28,7 +29,7 @@ export function SiteFooter() {
                 <AudioLines className="size-5" />
               </span>
               <span className="font-display text-lg font-bold">
-                Audio<span className="text-teal">Wizard</span>
+                Audio<span className="text-teal">wizard</span>
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-foreground/60">
@@ -62,7 +63,10 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-ink-foreground/50 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} AudioWizard. ИП Дьяченко А. М. Все права защищены.</p>
+          <p>
+            © <CurrentYear initialYear={new Date().getFullYear()} /> Audiowizard. ИП Дьяченко А. М.
+            Все права защищены.
+          </p>
           <div className="flex gap-5">
             <a href="#" className="hover:text-teal">
               Политика конфиденциальности
