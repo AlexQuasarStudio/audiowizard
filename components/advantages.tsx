@@ -9,6 +9,10 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 
+import { IconBadge } from '@/components/ui/icon-badge'
+import { Section, SectionHeading } from '@/components/ui/section'
+import { surfaceCard } from '@/components/ui/surface'
+
 const ITEMS = [
   {
     icon: Wallet,
@@ -54,30 +58,21 @@ const ITEMS = [
 
 export function Advantages() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-          Почему это удобно
-        </p>
-        <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-          Расшифровка аудиозаписей без компромиссов
-        </h2>
-      </div>
+    <Section>
+      <SectionHeading
+        eyebrow="Почему это удобно"
+        title="Расшифровка аудиозаписей без компромиссов"
+      />
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {ITEMS.map((item) => (
-          <div
-            key={item.title}
-            className="group rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5"
-          >
-            <span className="flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
-              <item.icon className="size-5" />
-            </span>
+          <div key={item.title} className={surfaceCard({ interactive: true })}>
+            <IconBadge icon={item.icon} variant="brandInteractive" />
             <h3 className="mt-4 text-base font-semibold">{item.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   )
 }

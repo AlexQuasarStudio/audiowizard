@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+
+import { Section, SectionHeading } from '@/components/ui/section'
 import { cn } from '@/lib/utils'
 
 const FAQS = [
@@ -51,57 +53,50 @@ export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-secondary/50">
-      <div className="mx-auto w-full max-w-4xl px-5 py-20 lg:px-8 lg:py-24">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand">FAQ</p>
-          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-            Часто задаваемые вопросы
-          </h2>
-        </div>
+    <Section id="faq" width="narrow" muted>
+      <SectionHeading eyebrow="FAQ" title="Часто задаваемые вопросы" align="center" />
 
-        <div className="mt-12 space-y-3">
-          {FAQS.map((item, i) => {
-            const open = openIndex === i
-            return (
+      <div className="mt-12 space-y-3">
+        {FAQS.map((item, i) => {
+          const open = openIndex === i
+          return (
+            <div
+              key={item.q}
+              className={cn(
+                'overflow-hidden rounded-2xl border bg-card transition-colors',
+                open ? 'border-brand/40' : 'border-border',
+              )}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenIndex(open ? null : i)}
+                aria-expanded={open}
+                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              >
+                <span className="text-base font-semibold">{item.q}</span>
+                <ChevronDown
+                  className={cn(
+                    'size-5 shrink-0 text-brand transition-transform',
+                    open && 'rotate-180',
+                  )}
+                />
+              </button>
               <div
-                key={item.q}
                 className={cn(
-                  'overflow-hidden rounded-2xl border bg-card transition-colors',
-                  open ? 'border-brand/40' : 'border-border',
+                  'grid transition-all duration-300 ease-in-out',
+                  open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(open ? null : i)}
-                  aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-                >
-                  <span className="text-base font-semibold">{item.q}</span>
-                  <ChevronDown
-                    className={cn(
-                      'size-5 shrink-0 text-brand transition-transform',
-                      open && 'rotate-180',
-                    )}
-                  />
-                </button>
-                <div
-                  className={cn(
-                    'grid transition-all duration-300 ease-in-out',
-                    open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">
-                      {item.a}
-                    </p>
-                  </div>
+                <div className="overflow-hidden">
+                  <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">
+                    {item.a}
+                  </p>
                 </div>
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
       </div>
-    </section>
+    </Section>
   )
 }

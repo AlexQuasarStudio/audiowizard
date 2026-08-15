@@ -2,9 +2,37 @@
 
 import { useState } from 'react'
 import { Phone, Mail, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-const inputClass =
-  'w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand focus:ring-4 focus:ring-brand/10'
+import { ctaClass } from '@/components/ui/cta'
+import { Field, TextArea, TextInput } from '@/components/ui/field'
+import { IconBadge } from '@/components/ui/icon-badge'
+import { Section } from '@/components/ui/section'
+import { CONTACT } from '@/lib/site'
+import { cn } from '@/lib/utils'
+
+function ContactRow({
+  icon,
+  label,
+  value,
+  href,
+}: {
+  icon: LucideIcon
+  label: string
+  value: string
+  href?: string
+}) {
+  const Tag = href ? 'a' : 'div'
+  return (
+    <Tag href={href} className="flex items-center gap-4">
+      <IconBadge icon={icon} variant="glass" />
+      <span>
+        <span className="block text-xs text-ink-foreground/60">{label}</span>
+        <span className="font-semibold">{value}</span>
+      </span>
+    </Tag>
+  )
+}
 
 export function Contact() {
   const [sent, setSent] = useState(false)
@@ -15,7 +43,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+    <Section id="contact">
       <div className="grid overflow-hidden rounded-3xl border border-border lg:grid-cols-[0.9fr_1.1fr]">
         <div className="bg-ink p-8 text-ink-foreground sm:p-10">
           <h2 className="text-balance text-3xl font-bold sm:text-4xl">
@@ -27,33 +55,19 @@ export function Contact() {
           </p>
 
           <div className="mt-10 space-y-5">
-            <a href="tel:+78005553535" className="flex items-center gap-4">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-white/10 text-teal">
-                <Phone className="size-5" />
-              </span>
-              <span>
-                <span className="block text-xs text-ink-foreground/60">Телефон</span>
-                <span className="font-semibold">8 800 555-35-35</span>
-              </span>
-            </a>
-            <a href="mailto:info@audiowizard.ru" className="flex items-center gap-4">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-white/10 text-teal">
-                <Mail className="size-5" />
-              </span>
-              <span>
-                <span className="block text-xs text-ink-foreground/60">E-mail</span>
-                <span className="font-semibold">info@audiowizard.ru</span>
-              </span>
-            </a>
-            <div className="flex items-center gap-4">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-white/10 text-teal">
-                <Clock className="size-5" />
-              </span>
-              <span>
-                <span className="block text-xs text-ink-foreground/60">Режим работы</span>
-                <span className="font-semibold">Ежедневно, 9:00 — 21:00</span>
-              </span>
-            </div>
+            <ContactRow
+              icon={Phone}
+              label="Телефон"
+              value={CONTACT.phone}
+              href={CONTACT.phoneHref}
+            />
+            <ContactRow
+              icon={Mail}
+              label="E-mail"
+              value={CONTACT.email}
+              href={CONTACT.emailHref}
+            />
+            <ContactRow icon={Clock} label="Режим работы" value={CONTACT.hours} />
           </div>
 
           <div className="mt-10 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-ink-foreground/80">
@@ -76,58 +90,35 @@ export function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-                    Имя
-                  </label>
-                  <input id="name" name="name" required className={inputClass} placeholder="Ваше имя" />
-                </div>
-                <div>
-                  <label htmlFor="phone" className="mb-1.5 block text-sm font-medium">
-                    Телефон <span className="text-brand">*</span>
-                  </label>
-                  <input
+                <Field id="name" label="Имя">
+                  <TextInput id="name" name="name" required placeholder="Ваше имя" />
+                </Field>
+                <Field id="phone" label="Телефон" required>
+                  <TextInput
                     id="phone"
                     name="phone"
                     type="tel"
                     required
-                    className={inputClass}
                     placeholder="+7 (___) ___-__-__"
                   />
-                </div>
+                </Field>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-                    E-mail
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    className={inputClass}
-                    placeholder="you@example.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="topic" className="mb-1.5 block text-sm font-medium">
-                    Тема
-                  </label>
-                  <input id="topic" name="topic" className={inputClass} placeholder="Тема обращения" />
-                </div>
+                <Field id="email" label="E-mail">
+                  <TextInput id="email" name="email" type="email" placeholder="you@example.com" />
+                </Field>
+                <Field id="topic" label="Тема">
+                  <TextInput id="topic" name="topic" placeholder="Тема обращения" />
+                </Field>
               </div>
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-                  Сообщение
-                </label>
-                <textarea
+              <Field id="message" label="Сообщение">
+                <TextArea
                   id="message"
                   name="message"
                   rows={4}
-                  className={inputClass}
                   placeholder="Опишите задачу, объём и желаемые сроки"
                 />
-              </div>
+              </Field>
 
               <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
                 <input type="checkbox" required className="mt-0.5 size-4 accent-brand" />
@@ -137,16 +128,13 @@ export function Contact() {
                 </span>
               </label>
 
-              <button
-                type="submit"
-                className="w-full rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
-              >
+              <button type="submit" className={cn(ctaClass(), 'w-full px-6')}>
                 Отправить заявку
               </button>
             </form>
           )}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

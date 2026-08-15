@@ -3,6 +3,12 @@
 import { useMemo, useState } from 'react'
 import { Calculator as CalcIcon, Clock, Users, Percent, ArrowRight } from 'lucide-react'
 
+import { ctaClass } from '@/components/ui/cta'
+import { Section, SectionHeading } from '@/components/ui/section'
+import { optionButton } from '@/components/ui/surface'
+import { formatDuration, formatRub } from '@/lib/format'
+import { cn } from '@/lib/utils'
+
 const SERVICE_RATES = [
   { id: 'standard', label: 'Стенограмма (до 2 участников)', rate: 18 },
   { id: 'multi', label: 'Несколько участников', rate: 22 },
@@ -15,10 +21,6 @@ const URGENCY = [
   { id: 'fast', label: 'Ускоренно (1–2 дня)', multiplier: 1.1 },
   { id: 'urgent', label: 'Срочно (в течение дня)', multiplier: 1.25 },
 ]
-
-function formatRub(n: number) {
-  return new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽'
-}
 
 export function CalculatorSection() {
   const [minutes, setMinutes] = useState(60)
@@ -41,19 +43,14 @@ export function CalculatorSection() {
   }, [minutes, serviceId, urgencyId, promo])
 
   return (
-    <section id="calculator" className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+    <Section id="calculator">
       <div className="grid gap-10 rounded-3xl border border-border bg-card p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-            Онлайн-расчёт
-          </p>
-          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-            Калькулятор стоимости услуг
-          </h2>
-          <p className="mt-4 text-pretty text-muted-foreground">
-            Узнайте примерную стоимость и сроки в режиме онлайн. Итоговая цена и сроки
-            расчётные — их подтвердит менеджер после ознакомления с заявкой.
-          </p>
+          <SectionHeading
+            eyebrow="Онлайн-расчёт"
+            title="Калькулятор стоимости услуг"
+            lead="Узнайте примерную стоимость и сроки в режиме онлайн. Итоговая цена и сроки расчётные — их подтвердит менеджер после ознакомления с заявкой."
+          />
 
           <div className="mt-8 space-y-7">
             <div>
@@ -63,7 +60,7 @@ export function CalculatorSection() {
                   Длительность записи
                 </label>
                 <span className="font-display text-lg font-bold text-brand">
-                  {Math.floor(minutes / 60)} ч {minutes % 60} мин
+                  {formatDuration(minutes)}
                 </span>
               </div>
               <input
@@ -93,11 +90,10 @@ export function CalculatorSection() {
                     key={s.id}
                     type="button"
                     onClick={() => setServiceId(s.id)}
-                    className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
-                      serviceId === s.id
-                        ? 'border-brand bg-brand/5 font-semibold text-brand'
-                        : 'border-border hover:border-brand/40'
-                    }`}
+                    className={cn(
+                      'rounded-xl border px-4 py-3 text-left text-sm transition-colors',
+                      optionButton(serviceId === s.id),
+                    )}
                   >
                     <span className="block">{s.label}</span>
                     <span className="text-xs text-muted-foreground">{s.rate} ₽/мин</span>
@@ -117,11 +113,10 @@ export function CalculatorSection() {
                     key={u.id}
                     type="button"
                     onClick={() => setUrgencyId(u.id)}
-                    className={`rounded-xl border px-4 py-2.5 text-sm transition-colors ${
-                      urgencyId === u.id
-                        ? 'border-brand bg-brand/5 font-semibold text-brand'
-                        : 'border-border hover:border-brand/40'
-                    }`}
+                    className={cn(
+                      'rounded-xl border px-4 py-2.5 text-sm transition-colors',
+                      optionButton(urgencyId === u.id),
+                    )}
                   >
                     {u.label}
                   </button>
@@ -179,16 +174,13 @@ export function CalculatorSection() {
               Значения расчётные.
             </p>
 
-            <a
-              href="#contact"
-              className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
-            >
+            <a href="#contact" className={cn(ctaClass(), 'group mt-6 w-full')}>
               Оформить заказ
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

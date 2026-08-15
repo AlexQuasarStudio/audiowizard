@@ -11,36 +11,29 @@ import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
 import { Reveal } from '@/components/reveal'
 
+/** Sections rendered inside a scroll-reveal wrapper, in page order. */
+const SECTIONS = [
+  { key: 'advantages', Component: Advantages },
+  { key: 'how', Component: HowItWorks },
+  { key: 'compare', Component: Comparison },
+  { key: 'services', Component: Services },
+  { key: 'calculator', Component: CalculatorSection },
+  { key: 'reviews', Component: Reviews },
+  { key: 'faq', Component: Faq },
+  { key: 'contact', Component: Contact },
+]
+
 export default function Page() {
   return (
     <>
       <SiteHeader />
       <main>
         <Hero />
-        <Reveal>
-          <Advantages />
-        </Reveal>
-        <Reveal>
-          <HowItWorks />
-        </Reveal>
-        <Reveal>
-          <Comparison />
-        </Reveal>
-        <Reveal>
-          <Services />
-        </Reveal>
-        <Reveal>
-          <CalculatorSection />
-        </Reveal>
-        <Reveal>
-          <Reviews />
-        </Reveal>
-        <Reveal>
-          <Faq />
-        </Reveal>
-        <Reveal>
-          <Contact />
-        </Reveal>
+        {SECTIONS.map(({ key, Component }) => (
+          <Reveal key={key}>
+            <Component />
+          </Reveal>
+        ))}
       </main>
       <SiteFooter />
     </>

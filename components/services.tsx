@@ -1,5 +1,10 @@
 import { FileText, Users, Scale, Volume2, Zap, Sparkles, Mic, ArrowRight } from 'lucide-react'
 
+import { IconBadge } from '@/components/ui/icon-badge'
+import { Section, SectionHeading } from '@/components/ui/section'
+import { surfaceCard } from '@/components/ui/surface'
+import { cn } from '@/lib/utils'
+
 const SERVICES = [
   {
     icon: FileText,
@@ -47,48 +52,32 @@ const SERVICES = [
 
 export function Services() {
   return (
-    <section id="services" className="bg-secondary/50">
-      <div className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand">Услуги</p>
-          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-            Выберите подходящий формат работы
-          </h2>
-          <p className="mt-4 text-pretty text-muted-foreground">
-            От дословной стенограммы до профессиональной озвучки. Точную стоимость и сроки
-            сообщит менеджер после ознакомления с заявкой.
-          </p>
-        </div>
+    <Section id="services" muted>
+      <SectionHeading
+        eyebrow="Услуги"
+        title="Выберите подходящий формат работы"
+        lead="От дословной стенограммы до профессиональной озвучки. Точную стоимость и сроки сообщит менеджер после ознакомления с заявкой."
+      />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => (
-            <div
-              key={s.title}
-              className={`group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 ${
-                i === 0 ? 'lg:col-span-1' : ''
-              }`}
-            >
-              <span className="flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
-                <s.icon className="size-5" />
-              </span>
-              <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {s.text}
-              </p>
-              <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                <span className="font-display text-lg font-bold text-brand">{s.price}</span>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-foreground transition-colors hover:text-brand"
-                >
-                  Подробнее
-                  <ArrowRight className="size-3.5" />
-                </a>
-              </div>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s) => (
+          <div key={s.title} className={cn(surfaceCard({ interactive: true }), 'flex flex-col')}>
+            <IconBadge icon={s.icon} variant="brandInteractive" />
+            <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+            <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <span className="font-display text-lg font-bold text-brand">{s.price}</span>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+              >
+                Подробнее
+                <ArrowRight className="size-3.5" />
+              </a>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
