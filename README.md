@@ -22,6 +22,12 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `CONTACT_WEBHOOK_URL` | yes, for the contact form | HTTPS endpoint that receives contact form leads as JSON (`POST`). When unset, `/api/contact` responds with `503` and the form shows an error instead of a false success. |
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Learn More

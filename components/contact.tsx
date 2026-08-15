@@ -1,17 +1,79 @@
 'use client'
 
 import { useState } from 'react'
-import { Phone, Mail, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Phone, Mail, Clock, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react'
+import type { ContactResponse } from '@/app/api/contact/route'
 
 const inputClass =
   'w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand focus:ring-4 focus:ring-brand/10'
 
+const GENERIC_ERROR =
+  'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз или позвоните: 8 800 555-35-35.'
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null
+  return (
+    <p role="alert" className="mt-1.5 text-xs text-brand">
+      {message}
+    </p>
+  )
+}
+
 export function Contact() {
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSent(true)
+    if (submitting) return
+
+    const form = e.currentTarget
+    const data = new FormData(form)
+    setSubmitting(true)
+    setError(null)
+    setFieldErrors({})
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.get('name') ?? '',
+          phone: data.get('phone') ?? '',
+          email: data.get('email') ?? '',
+          topic: data.get('topic') ?? '',
+          message: data.get('message') ?? '',
+          consent: data.get('consent') === 'on',
+        }),
+      })
+
+      let result: ContactResponse | null = null
+      try {
+        result = (await response.json()) as ContactResponse
+      } catch (parseError) {
+        console.error('[contact] unreadable response from /api/contact', parseError)
+      }
+
+      if (!response.ok || !result || !result.ok) {
+        if (result && !result.ok) {
+          setFieldErrors(result.fields ?? {})
+          setError(result.message)
+        } else {
+          setError(GENERIC_ERROR)
+        }
+        return
+      }
+
+      form.reset()
+      setSent(true)
+    } catch (requestError) {
+      console.error('[contact] request to /api/contact failed', requestError)
+      setError(GENERIC_ERROR)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -75,12 +137,22 @@ export function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2 rounded-xl border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-brand"
+                >
+                  <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
                     Имя
                   </label>
                   <input id="name" name="name" required className={inputClass} placeholder="Ваше имя" />
+                  <FieldError message={fieldErrors.name} />
                 </div>
                 <div>
                   <label htmlFor="phone" className="mb-1.5 block text-sm font-medium">
@@ -93,7 +165,9 @@ export function Contact() {
                     required
                     className={inputClass}
                     placeholder="+7 (___) ___-__-__"
+                    aria-invalid={Boolean(fieldErrors.phone)}
                   />
+                  <FieldError message={fieldErrors.phone} />
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -107,13 +181,16 @@ export function Contact() {
                     type="email"
                     className={inputClass}
                     placeholder="you@example.com"
+                    aria-invalid={Boolean(fieldErrors.email)}
                   />
+                  <FieldError message={fieldErrors.email} />
                 </div>
                 <div>
                   <label htmlFor="topic" className="mb-1.5 block text-sm font-medium">
                     Тема
                   </label>
                   <input id="topic" name="topic" className={inputClass} placeholder="Тема обращения" />
+                  <FieldError message={fieldErrors.topic} />
                 </div>
               </div>
               <div>
@@ -127,21 +204,24 @@ export function Contact() {
                   className={inputClass}
                   placeholder="Опишите задачу, объём и желаемые сроки"
                 />
+                <FieldError message={fieldErrors.message} />
               </div>
 
               <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
-                <input type="checkbox" required className="mt-0.5 size-4 accent-brand" />
+                <input name="consent" type="checkbox" required className="mt-0.5 size-4 accent-brand" />
                 <span>
                   Я согласен на обработку персональных данных и с условиями пользовательского
                   соглашения.
                 </span>
               </label>
+              <FieldError message={fieldErrors.consent} />
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
+                disabled={submitting}
+                className="w-full rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Отправить заявку
+                {submitting ? 'Отправляем…' : 'Отправить заявку'}
               </button>
             </form>
           )}

@@ -21,19 +21,33 @@ export function Reveal({
     const el = ref.current
     if (!el) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
+    // Without a working observer the content would stay at opacity 0 forever,
+    // so any failure falls back to showing it immediately.
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return
+    }
 
-    observer.observe(el)
+    let observer: IntersectionObserver
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisible(true)
+              observer.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      )
+      observer.observe(el)
+    } catch (error) {
+      console.error('[reveal] IntersectionObserver unavailable, revealing content', error)
+      setVisible(true)
+      return
+    }
+
     return () => observer.disconnect()
   }, [])
 

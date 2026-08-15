@@ -28,8 +28,22 @@ export function Typewriter({
   const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (mq.matches) {
+    // Any animation capability gap must degrade to the full text instead of an
+    // empty headline.
+    if (typeof window.requestAnimationFrame !== 'function') {
+      setCount(total)
+      return
+    }
+
+    let prefersReducedMotion = false
+    try {
+      prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    } catch (error) {
+      console.error('[typewriter] matchMedia unavailable, assuming reduced motion', error)
+      prefersReducedMotion = true
+    }
+
+    if (prefersReducedMotion) {
       setReduced(true)
       setCount(total)
       return
