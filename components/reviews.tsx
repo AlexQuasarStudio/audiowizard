@@ -1,5 +1,9 @@
 import { Quote, Star } from 'lucide-react'
 
+import { Section, SectionHeading } from '@/components/ui/section'
+import { surfaceCard } from '@/components/ui/surface'
+import { cn } from '@/lib/utils'
+
 const REVIEWS = [
   {
     name: 'Павел Кириллов',
@@ -43,14 +47,9 @@ function initials(name: string) {
 
 export function Reviews() {
   return (
-    <section id="reviews" className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+    <Section id="reviews">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand">Отзывы</p>
-          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-            Нам доверяют кино, суды и бизнес
-          </h2>
-        </div>
+        <SectionHeading eyebrow="Отзывы" title="Нам доверяют кино, суды и бизнес" />
         <div className="flex items-center gap-1 text-brand">
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} className="size-5 fill-current" />
@@ -63,10 +62,7 @@ export function Reviews() {
 
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {REVIEWS.map((r) => (
-          <figure
-            key={r.name}
-            className="flex flex-col rounded-2xl border border-border bg-card p-6"
-          >
+          <figure key={r.name} className={cn(surfaceCard(), 'flex flex-col')}>
             <Quote className="size-7 text-brand/25" />
             <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/90">
               {r.text}
@@ -83,6 +79,6 @@ export function Reviews() {
           </figure>
         ))}
       </div>
-    </section>
+    </Section>
   )
 }

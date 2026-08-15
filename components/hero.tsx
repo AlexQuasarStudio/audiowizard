@@ -2,6 +2,10 @@ import Image from 'next/image'
 import { BadgeCheck, Sparkles, ArrowRight, Phone } from 'lucide-react'
 import { Waveform } from '@/components/waveform'
 import { Typewriter } from '@/components/typewriter'
+import { ctaClass } from '@/components/ui/cta'
+import { cn } from '@/lib/utils'
+
+const TRUST = ['Без предоплаты', 'Тестовый фрагмент бесплатно', 'Подпишем NDA']
 
 const STATS = [
   { value: '15+ лет', label: 'опыт работы' },
@@ -54,30 +58,23 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#calculator"
-              className="group animate-glow inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-brand-foreground transition-transform hover:-translate-y-0.5"
+              className={cn(ctaClass({ size: 'xl' }), 'group animate-glow')}
             >
               Узнать стоимость
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-semibold text-ink-foreground transition-colors hover:bg-white/10"
-            >
+            <a href="#contact" className={ctaClass({ variant: 'onDark', size: 'xl' })}>
               <Phone className="size-4" />
               Перезвоните мне
             </a>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-foreground/70">
-            <span className="inline-flex items-center gap-2">
-              <BadgeCheck className="size-4 text-teal" /> Без предоплаты
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <BadgeCheck className="size-4 text-teal" /> Тестовый фрагмент бесплатно
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <BadgeCheck className="size-4 text-teal" /> Подпишем NDA
-            </span>
+            {TRUST.map((item) => (
+              <span key={item} className="inline-flex items-center gap-2">
+                <BadgeCheck className="size-4 text-teal" /> {item}
+              </span>
+            ))}
           </div>
         </div>
 

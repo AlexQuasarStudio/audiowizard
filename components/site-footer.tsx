@@ -1,4 +1,7 @@
-import { AudioLines, Phone, Mail } from 'lucide-react'
+import { Phone, Mail } from 'lucide-react'
+
+import { BrandMark } from '@/components/brand-mark'
+import { CONTACT } from '@/lib/site'
 
 const COLUMNS = [
   {
@@ -23,24 +26,17 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-7xl px-5 py-16 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-brand text-brand-foreground">
-                <AudioLines className="size-5" />
-              </span>
-              <span className="font-display text-lg font-bold">
-                Audio<span className="text-teal">Wizard</span>
-              </span>
-            </div>
+            <BrandMark accent="teal" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-foreground/60">
               Профессиональная расшифровка аудиозаписей в текст с точностью 99,9%.
               Стенограммы, судебные заседания и озвучка дикторами — от 18 ₽/мин.
             </p>
             <div className="mt-6 space-y-2 text-sm">
-              <a href="tel:+78005553535" className="flex items-center gap-2 hover:text-teal">
-                <Phone className="size-4 text-teal" /> 8 800 555-35-35
+              <a href={CONTACT.phoneHref} className="flex items-center gap-2 hover:text-teal">
+                <Phone className="size-4 text-teal" /> {CONTACT.phone}
               </a>
-              <a href="mailto:info@audiowizard.ru" className="flex items-center gap-2 hover:text-teal">
-                <Mail className="size-4 text-teal" /> info@audiowizard.ru
+              <a href={CONTACT.emailHref} className="flex items-center gap-2 hover:text-teal">
+                <Mail className="size-4 text-teal" /> {CONTACT.email}
               </a>
             </div>
           </div>

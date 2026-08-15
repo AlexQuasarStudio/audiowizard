@@ -1,5 +1,8 @@
 import { Check, X, Minus } from 'lucide-react'
 
+import { Section, SectionHeading } from '@/components/ui/section'
+import { cn } from '@/lib/utils'
+
 type Cell = boolean | 'partial' | string
 
 const COLS = ['У нас', 'Бюро и агентства', 'Фрилансеры']
@@ -20,40 +23,36 @@ const ROWS: { label: string; values: [Cell, Cell, Cell] }[] = [
 ]
 
 function CellView({ value, highlight }: { value: Cell; highlight?: boolean }) {
-  if (value === true)
-    return (
-      <span
-        className={`mx-auto flex size-6 items-center justify-center rounded-full ${
-          highlight ? 'bg-teal/20 text-teal' : 'bg-brand/10 text-brand'
-        }`}
-      >
-        <Check className="size-4" strokeWidth={2.5} />
-      </span>
-    )
+  if (typeof value === 'string' && value !== 'partial')
+    return <span className="text-sm font-medium">{value}</span>
+
+  const pill = 'mx-auto flex size-6 items-center justify-center rounded-full'
+
   if (value === false)
     return (
-      <span className="mx-auto flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground/50">
+      <span className={cn(pill, 'bg-muted text-muted-foreground/50')}>
         <X className="size-4" />
       </span>
     )
+
   if (value === 'partial')
     return (
-      <span className="mx-auto flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground">
+      <span className={cn(pill, 'bg-muted text-muted-foreground')}>
         <Minus className="size-4" />
       </span>
     )
-  return <span className="text-sm font-medium">{value}</span>
+
+  return (
+    <span className={cn(pill, highlight ? 'bg-teal/20 text-teal' : 'bg-brand/10 text-brand')}>
+      <Check className="size-4" strokeWidth={2.5} />
+    </span>
+  )
 }
 
 export function Comparison() {
   return (
-    <section id="compare" className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand">Сравнение</p>
-        <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-          Почему заказывают именно у нас
-        </h2>
-      </div>
+    <Section id="compare">
+      <SectionHeading eyebrow="Сравнение" title="Почему заказывают именно у нас" />
 
       <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card">
         <div className="overflow-x-auto">
@@ -66,11 +65,10 @@ export function Comparison() {
                 {COLS.map((c, i) => (
                   <th
                     key={c}
-                    className={`px-6 py-5 text-center text-sm font-bold ${
-                      i === 0
-                        ? 'bg-brand/5 text-brand'
-                        : 'text-muted-foreground'
-                    }`}
+                    className={cn(
+                      'px-6 py-5 text-center text-sm font-bold',
+                      i === 0 ? 'bg-brand/5 text-brand' : 'text-muted-foreground',
+                    )}
                   >
                     {c}
                   </th>
@@ -79,18 +77,10 @@ export function Comparison() {
             </thead>
             <tbody>
               {ROWS.map((row, ri) => (
-                <tr
-                  key={row.label}
-                  className={ri % 2 === 1 ? 'bg-secondary/40' : undefined}
-                >
+                <tr key={row.label} className={ri % 2 === 1 ? 'bg-secondary/40' : undefined}>
                   <td className="px-6 py-4 text-sm font-medium">{row.label}</td>
                   {row.values.map((v, ci) => (
-                    <td
-                      key={ci}
-                      className={`px-6 py-4 text-center ${
-                        ci === 0 ? 'bg-brand/5' : ''
-                      }`}
-                    >
+                    <td key={ci} className={cn('px-6 py-4 text-center', ci === 0 && 'bg-brand/5')}>
                       <CellView value={v} highlight={ci === 0} />
                     </td>
                   ))}
@@ -100,6 +90,6 @@ export function Comparison() {
           </table>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
