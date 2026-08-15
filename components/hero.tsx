@@ -2,6 +2,8 @@ import Image from 'next/image'
 import { BadgeCheck, Sparkles, ArrowRight, Phone } from 'lucide-react'
 import { Waveform } from '@/components/waveform'
 import { Typewriter } from '@/components/typewriter'
+import { PencilStrike } from '@/components/pencil-strike'
+import { CurrentYear } from '@/components/current-year'
 
 const STATS = [
   { value: '15+ лет', label: 'опыт работы' },
@@ -41,7 +43,17 @@ export function Hero() {
               startDelay={350}
               segments={[
                 { text: 'Расшифровка аудиозаписей в\u00A0текст' },
-                { text: ' от 18\u00A0₽/мин', className: 'text-teal neon-text' },
+                { text: ' от ', className: 'text-teal neon-text' },
+                {
+                  text: '20',
+                  className: 'text-ink-foreground/45',
+                  node: (
+                    <PencilStrike className="text-ink-foreground/90">
+                      <s className="text-ink-foreground/45 no-underline">20</s>
+                    </PencilStrike>
+                  ),
+                },
+                { text: '\u00A018\u00A0₽/мин', className: 'text-teal neon-text' },
               ]}
             />
           </h1>
@@ -84,7 +96,9 @@ export function Hero() {
         <div className="relative">
           <div className="neon-ring rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
             <div className="flex items-center justify-between text-xs text-ink-foreground/60">
-              <span>интервью_2026.mp3</span>
+              <span>
+                интервью_<CurrentYear initialYear={new Date().getFullYear()} />.mp3
+              </span>
               <span>42:18</span>
             </div>
             <div className="my-5 h-16 text-teal">

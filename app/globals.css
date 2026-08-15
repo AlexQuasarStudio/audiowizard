@@ -196,8 +196,22 @@
   animation: scan 5.5s linear infinite;
 }
 
+/* Pencil strike-through — draws the graphite line across the old price */
+@keyframes pencil-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-pencil path {
+  stroke-dasharray: 100;
+  animation: pencil-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.animate-pencil path:last-child {
+  animation-delay: 0.12s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .animate-wave, .animate-glow, .animate-scan, .animate-caret { animation: none; }
+  .animate-pencil path { stroke-dasharray: none; animation: none; }
 }

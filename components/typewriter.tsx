@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils'
 export type TypeSegment = {
   text: string
   className?: string
+  /** Rendered in place of `text` once the segment is fully typed. */
+  node?: React.ReactNode
 }
 
 export function Typewriter({
@@ -81,7 +83,9 @@ export function Typewriter({
         <span aria-hidden="true">
           {rendered.map((seg, i) => (
             <span key={i} className={seg.className}>
-              {seg.text.slice(0, seg.shown)}
+              {seg.node && seg.shown === seg.text.length
+                ? seg.node
+                : seg.text.slice(0, seg.shown)}
             </span>
           ))}
           <span

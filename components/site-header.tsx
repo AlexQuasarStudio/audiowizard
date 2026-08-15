@@ -24,7 +24,7 @@ export function SiteHeader() {
             <AudioLines className="size-5" />
           </span>
           <span className="font-display text-lg font-bold tracking-tight text-foreground">
-            Audio<span className="text-brand">Wizard</span>
+            Audio<span className="text-brand">wizard</span>
           </span>
         </a>
 
